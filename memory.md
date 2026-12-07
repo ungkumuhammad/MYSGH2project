@@ -52,6 +52,7 @@ cross-border H₂ pipeline to Singapore, defined on a permutation basis.
 | 2026-07-01 | **100 %-H₂ CCGT installed capital cost ≈ $1,000–1,400/kW ("normal" market) or ≈ $2,400–3,200/kW (2025–26 supply-constrained market)** — derived, *not* an OEM quote | NG H-class CCGT baseline (EIA/S&L) + literature hydrogen-firing premium (~+8.5 % on GT subsystem, Chalmers 2022), sanity-checked vs. real hydrogen-ready projects (IPP Renewed ~$1,030/kW, Long Ridge ~$1,235/kW) | OEM/EPC quote sized to actual Singapore offtake MW |
 | 2026-07-16 | Data-center 50 MW clean block framed as **firm NH₃ generation + temporary grid top-up**, transitioning to 100 % clean as NH₃ becomes affordable | User use-case definition; favours modular/phased capacity that can grow the clean share unit-by-unit | Confirm total DC demand, target 100 %-clean date, and grid interconnection terms |
 | 2026-09-18 | **Gentari study-to-commercialisation schedule** (illustrative, not sourced): RFP issued Q1 2027 (1 month, timed to follow Wärtsilä engine commercialisation — user input) → bilateral OEM agreement (2 months, user input) → kickoff (user input) → pre-FEED (6–9 months, shown at 9, user input) → **FEED ~10 months → FID → EPC ~30 months → commissioning ~6 months → commercialisation ~early 2032 (all Claude-filled, industry-typical benchmarks, NOT sourced to any published Gentari schedule)** | User asked for a Gantt/arrow visual of the full pathway to commercialisation; only the first 4 stages were user-specified, so FEED/FID/EPC/commissioning durations were filled in to complete the picture | Replace FEED/FID/EPC/commissioning durations with actual Gentari project-schedule figures once available; do not cite the ~2032 commercialisation date externally as a real project date |
+| 2026-12-07 | **VLSFO values used for K come from web-search text of Ship & Bunker articles** (S&B blocks direct fetch, HTTP 403). G20-VLSFO is used as a proxy for Singapore in 2020, 2021 and 2023 (Singapore annual figure not found). June 2026 Singapore VLSFO is 753 (June report) vs 728 (July report). Singapore 2024 = 610 is a secondary citation (Shipfinex quoting S&B) | Needed to derive the Brent coefficient for the NH₃ contract formula | Verify every value against an S&B or Platts subscription series before the contract is signed; replace with a monthly regression on the actual contract reference assessment |
 
 *(No project-specific capacities, distances, costs, or vessel sizes have been
 fixed yet — none should be invented. See CLAUDE.md §7.)*
@@ -475,6 +476,24 @@ utilization for IPPs, 2026-07-28**
   Markets; Data Center Frontier; TechCrunch (Chevron/Microsoft Project Kilby);
   DCD (ProEnergy).
 
+**NH₃ contract pricing — VLSFO-to-Brent coefficient K (2026-12-07)**
+- **K = VLSFO [USD/t] ÷ Brent [USD/bbl] ≈ 7.8** (pooled 2020–2025 = 7.82;
+  monthly Singapore Dec-24→Oct-26 mean 7.84, range 6.62–9.03; OLS
+  `VLSFO = 7.50 × Brent + 30.3`, R² 0.83). Inverse 1/K ≈ 0.128. Band for
+  sensitivity: 7.3–8.3. Annual K: 2020 8.96 (COVID outlier), 2021 7.70,
+  2022 8.03, 2023 7.74, 2024 7.58, 2025 7.34.
+- **NH₃ energy-parity Brent slope S = E × K = 0.4537 × 7.8 ≈ 3.54 USD/t NH₃
+  per USD/bbl** (E = 18.6/41.0 GJ/t LHV). Formula structure under
+  discussion: `P_NH3 = α × S × B̄(3-mo avg, lagged) + C`, with the green premium
+  in C rather than in the slope (a premium in the slope multiplies oil exposure
+  about 3.5×).
+- Market context: green NH₃ delivered East Asia (Jul-2025) $44.09/GJ vs 0.5 %
+  FO $12.63/GJ ⇒ ≈3.5× energy basis (S&P Global Platts); grey NH₃ ≈3× VLSFO
+  in NWE and ≈2.2× in Middle East (Argus).
+  — Brent: FRED `MCOILBRENTEU` (EIA). VLSFO: Ship & Bunker Singapore and
+  G20-VLSFO averages. Full table + URLs in
+  `market_research/pricing/VLSFO_Brent_coefficient.md`.
+
 ## 7. References
 
 - Ammonia Energy Association — "Liquid Ammonia for Hydrogen Storage":
@@ -621,6 +640,7 @@ utilization for IPPs, 2026-07-28**
 
 ## 8. Changelog
 
+- **2026-12-07** — Derived the **VLSFO-to-Brent coefficient K ≈ 7.8 USD/t per USD/bbl** (2020 to Oct-2026, Singapore with G20 proxy where needed) for the NH₃ contract price formula, and the NH₃ energy-parity Brent slope ≈ 3.54 USD/t per USD/bbl. New files: `market_research/pricing/VLSFO_Brent_coefficient.md` and `FRED_MCOILBRENTEU_monthly.csv`. Data registry entry and provenance assumption added. Open: verify the S&B values, and confirm whether we are seller or buyer and whether the contract is a bunker sale or a feedstock supply.
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
 - **2026-09-19** — Built `AWS/research_OEM/ammonia_gas_engine_readiness_timeline_merged.pptx`:
   fully editable native-PowerPoint version of the merged ammonia-only PNG
