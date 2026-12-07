@@ -482,7 +482,9 @@ utilization for IPPs, 2026-07-28**
   `VLSFO = 7.50 × Brent + 30.3`, R² 0.83). Inverse 1/K ≈ 0.128. Band for
   sensitivity: 7.3–8.3. Annual K: 2020 8.96 (COVID outlier), 2021 7.70,
   2022 8.03, 2023 7.74, 2024 7.58, 2025 7.34.
-- **NH₃ energy-parity Brent slope S = E × K = 0.4537 × 7.8 ≈ 3.54 USD/t NH₃
+- **Expressed in USD/tNH₃e: K_NH3e = 3.55 USD/tNH₃e per USD/bbl** (pooled
+  2020–2025; monthly SG range 3.00–4.09; band 3.31–3.77) = E × K, with
+  E = 0.4537 t VLSFO/tNH₃e. That is, **energy-parity NH₃ slope ≈ 3.54–3.55 USD/t NH₃
   per USD/bbl** (E = 18.6/41.0 GJ/t LHV). Formula structure under
   discussion: `P_NH3 = α × S × B̄(3-mo avg, lagged) + C`, with the green premium
   in C rather than in the slope (a premium in the slope multiplies oil exposure
@@ -640,6 +642,7 @@ utilization for IPPs, 2026-07-28**
 
 ## 8. Changelog
 
+- **2026-12-07** — Restated the coefficient in **USD/tNH₃e** at the user's request: K_NH3e = 3.55 (pooled 2020–2025), annual and monthly tables added to `market_research/pricing/VLSFO_Brent_coefficient.md` §6.
 - **2026-12-07** — Derived the **VLSFO-to-Brent coefficient K ≈ 7.8 USD/t per USD/bbl** (2020 to Oct-2026, Singapore with G20 proxy where needed) for the NH₃ contract price formula, and the NH₃ energy-parity Brent slope ≈ 3.54 USD/t per USD/bbl. New files: `market_research/pricing/VLSFO_Brent_coefficient.md` and `FRED_MCOILBRENTEU_monthly.csv`. Data registry entry and provenance assumption added. Open: verify the S&B values, and confirm whether we are seller or buyer and whether the contract is a bunker sale or a feedstock supply.
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
 - **2026-09-19** — Built `AWS/research_OEM/ammonia_gas_engine_readiness_timeline_merged.pptx`:

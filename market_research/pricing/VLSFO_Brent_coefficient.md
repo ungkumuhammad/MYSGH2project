@@ -94,21 +94,65 @@ Points to note:
   VLSFO fell to 776). Use a **3-month average, lagged** reference in the
   contract to smooth this out.
 
-## 6. Applying K to the ammonia price formula
+## 6. Coefficient in USD/t NH₃-equivalent (energy basis)
 
-From the energy-parity ratio E = LHV NH₃ / LHV VLSFO = 18.6 / 41.0 = 0.4537
-(LHVs: CLAUDE.md §5; [S&B methodology](https://shipandbunker.com/about/about-sb-prices)):
+The VLSFO price is restated per tonne of NH₃ that carries the same energy:
+`VLSFO_NH3e [USD/tNH₃e] = VLSFO [USD/t] × E`, where E = LHV NH₃ / LHV VLSFO =
+18.6 / 41.0 = **0.4537 t VLSFO per t NH₃e** (LHVs: CLAUDE.md §5;
+[S&B methodology](https://shipandbunker.com/about/about-sb-prices)).
 
 ```
-Energy-parity Brent slope for NH₃:  S = E × K = 0.4537 × 7.8 ≈ 3.54 USD/t NH₃ per USD/bbl
-Contract formula:                    P_NH3 [USD/t] = α × S × B̄(3-mo avg, lagged) + C
+K_NH3e = VLSFO_NH3e [USD/tNH₃e] ÷ Brent [USD/bbl]
+```
+
+| Year | VLSFO (USD/t) | **VLSFO (USD/tNH₃e)** | Brent (USD/bbl) | **K_NH3e** |
+|---|---|---|---|---|
+| 2020 | 374 (G20) | 169.7 | 41.76 | **4.06** |
+| 2021 | 544 (G20) | 246.8 | 70.68 | **3.49** |
+| 2022 | 809 (SG) | 367.0 | 100.78 | **3.64** |
+| 2023 | 638 (G20) | 289.4 | 82.47 | **3.51** |
+| 2024 | 610 (SG) | 276.7 | 80.53 | **3.44** |
+| 2025 | 507.5 (SG) | 230.2 | 69.10 | **3.33** |
+
+| Month (SG) | VLSFO (USD/t) | VLSFO (USD/tNH₃e) | Brent | K_NH3e |
+|---|---|---|---|---|
+| 2024-12 | 551.5 | 250.2 | 73.86 | 3.39 |
+| 2025-04 | 502 | 227.7 | 68.13 | 3.34 |
+| 2025-05 | 511 | 231.8 | 64.45 | 3.60 |
+| 2025-07 | 524 | 237.7 | 71.04 | 3.35 |
+| 2025-09 | 491 | 222.7 | 67.99 | 3.28 |
+| 2025-10 | 463 | 210.0 | 64.54 | 3.25 |
+| 2026-03 | 920 | 417.4 | 103.13 | 4.05 |
+| 2026-04 | 776 | 352.0 | 117.29 | 3.00 |
+| 2026-05 | 825 | 374.3 | 107.14 | 3.49 |
+| 2026-06 | 753 ⚠️ | 341.6 | 85.40 | 4.00 (3.87 if 728) |
+| 2026-07 | 755 | 342.5 | 83.76 | 4.09 |
+| 2026-08 | 822 | 372.9 | 91.08 | 4.09 |
+| 2026-09 | 870 | 394.7 | 114.16 | 3.46 |
+| 2026-10 | 929 | 421.4 | 123.93 | 3.40 |
+
+| Statistic | **K_NH3e (USD/tNH₃e per USD/bbl)** |
+|---|---|
+| Pooled 2020–2025 (recommended) | **3.55** |
+| Mean of annual K, 2020–2025 / excl. 2020 | 3.58 / 3.48 |
+| Monthly SG mean (range), σ | 3.56 (3.00 – 4.09), 0.36 |
+| Monthly OLS | `VLSFO_NH3e = 3.40 × Brent + 13.7` |
+| Sensitivity band (K 7.3 – 8.3) | 3.31 – 3.77 |
+
+Worked values (K_NH3e = 3.55): at Brent 60 / 80 / 100 USD/bbl, the
+VLSFO-parity NH₃ price is ≈ 213 / 284 / 355 USD/tNH₃e.
+
+## 7. Applying it to the ammonia price formula
+
+```
+P_NH3 [USD/t] = α × 3.55 × B̄(3-mo avg, lagged) + C
 ```
 
 α is the negotiated share of oil exposure, and C carries the green premium and
-the cost-recovery constant. See the 2026-12-07 discussion in `memory.md` for
-why the premium belongs in C and not in the slope.
+the cost-recovery constant. See `memory.md` for why the premium belongs in C
+and not in the slope.
 
-## 7. Sources
+## 8. Sources
 
 - FRED / EIA, Brent spot `MCOILBRENTEU`: https://fred.stlouisfed.org/series/MCOILBRENTEU
 - S&B, 2021 G20 average up 46 % (2020 = 374, 2021 = 544): https://shipandbunker.com/news/world/274928-average-vlsfo-bunker-price-rises-46-in-2021-vlsfohsfo-spread-widens-92
