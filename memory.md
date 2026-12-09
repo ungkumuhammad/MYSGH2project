@@ -475,7 +475,24 @@ utilization for IPPs, 2026-07-28**
   Markets; Data Center Frontier; TechCrunch (Chevron/Microsoft Project Kilby);
   DCD (ProEnergy).
 
+- **SMR natural gas balance (feed vs fuel), unabated SMR — added 2026-12-09.**
+  NETL Case 1 (SMR, no capture, DOE/NETL-2022/3241, Apr 2022), Exhibit 3-4
+  stream table & Exhibit 3-5: H₂ 20,126 kg/h; NG to battery limit 70,979 kg/h
+  (stream 3) = **63,881 kg/h process feed** (stream 4, 90 %) + **7,098 kg/h
+  supplementary furnace fuel** (stream 14, 10 %); PSA off-gas is also burned as
+  reformer fuel. NG LHV 47,201 / HHV 52,295 kJ/kg. LHV ETE 70.5 %, HHV 75.4 %;
+  imports 13 MWe. Ratios: feed 3.174, fuel 0.353, total 3.527 kg NG/kg H₂
+  (149.8 / 16.6 / 166.5 MJ_LHV/kg H₂). **Scaled to 52 ktpa H₂ (calc):** feed
+  ≈165 kt/yr (7.79 PJ_LHV), fuel ≈18 kt/yr (0.87 PJ_LHV), total ≈183 kt/yr
+  (8.66 PJ_LHV ≈ 9.09 M MMBtu_HHV). Scaling assumes linear with output
+  (NETL plant is ~159 ktpa-H₂ at 100 % CF — larger than 52 ktpa).
+  — NETL: https://www.netl.doe.gov/projects/files/ComparisonofCommercialStateofArtFossilBasedHydrogenProductionTechnologies_041222.pdf
+
 ## 7. References
+
+- NETL (2022) — Comparison of Commercial, State-of-the-Art, Fossil-Based
+  Hydrogen Production Technologies, DOE/NETL-2022/3241:
+  https://www.netl.doe.gov/projects/files/ComparisonofCommercialStateofArtFossilBasedHydrogenProductionTechnologies_041222.pdf
 
 - Ammonia Energy Association — "Liquid Ammonia for Hydrogen Storage":
   https://www.ammoniaenergy.org/paper/liquid-ammonia-for-hydrogen-storage/
@@ -620,6 +637,8 @@ utilization for IPPs, 2026-07-28**
   Power Engineering — same: https://www.power-eng.com/gas/turbines/mitsubishi-says-it-successfully-tested-an-ammonia-single-fuel-burner/
 
 ## 8. Changelog
+
+- **2026-12-09** — Added SMR natural-gas feed vs fuel balance for 52 ktpa H₂ (scaled from NETL 2022 Case 1) to §6 and NETL ref to §7.
 
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
 - **2026-09-19** — Built `AWS/research_OEM/ammonia_gas_engine_readiness_timeline_merged.pptx`:
