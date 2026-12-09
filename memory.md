@@ -488,6 +488,16 @@ utilization for IPPs, 2026-07-28**
   (NETL plant is ~159 ktpa-H₂ at 100 % CF — larger than 52 ktpa).
   — NETL: https://www.netl.doe.gov/projects/files/ComparisonofCommercialStateofArtFossilBasedHydrogenProductionTechnologies_041222.pdf
 
+- **ASU (cryogenic N₂) cost for ammonia — added 2026-12-09.** IRENA/AEA
+  *Innovation Outlook: Renewable Ammonia* (2022): N₂ purification ≈ **1 GJ/t
+  NH₃** (≈0.28 MWh/t; p.135, citing Rouwenhorst et al. 2019); combined
+  investment of N₂ purification + water desalination + NH₃ storage ≈ **USD
+  5–30/t NH₃** (p.43); cryogenic ASU turndown below ~50 % is difficult. Alt.
+  energy basis 0.421 kWh/kg N₂ (Aneke & Wang 2015, via PMC9293764) × 0.822 t
+  N₂/t NH₃ (stoichiometric) = 0.35 MWh/t NH₃. Power cost at assumed USD
+  50/100/150 per MWh ≈ USD 14–52/t NH₃ (calc; power price is an assumption).
+  — https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2022/May/IRENA_Innovation_Outlook_Ammonia_2022.pdf
+
 ## 7. References
 
 - NETL (2022) — Comparison of Commercial, State-of-the-Art, Fossil-Based
@@ -638,6 +648,7 @@ utilization for IPPs, 2026-07-28**
 
 ## 8. Changelog
 
+- **2026-12-09** — Added ASU cost/energy per t NH₃ (IRENA/AEA 2022) to §6.
 - **2026-12-09** — Added SMR natural-gas feed vs fuel balance for 52 ktpa H₂ (scaled from NETL 2022 Case 1) to §6 and NETL ref to §7.
 
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
