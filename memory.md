@@ -7,7 +7,7 @@
 
 **Project:** Green ammonia import to Johor (MMHE) → on-site cracking to H₂ →
 cross-border H₂ pipeline to Singapore, defined on a permutation basis.
-**Last updated:** 2026-10-09.
+**Last updated:** 2026-12-16.
 
 ---
 
@@ -620,6 +620,8 @@ utilization for IPPs, 2026-07-28**
   Power Engineering — same: https://www.power-eng.com/gas/turbines/mitsubishi-says-it-successfully-tested-an-ammonia-single-fuel-burner/
 
 ## 8. Changelog
+
+- **2026-12-16** — Built a **15-slide handover deck as PNGs** (`handover/png/slide_01–15.png`, 3200×1800; source `handover/src/slides.html`, rendered with `handover/src/render.js` via Playwright). Gentari brand (`#60269E`/`#00C8E8`, Inter). Arc: title → project in one slide → 7-phase timeline (30 Jun, 1–2 Jul, 15–16 Jul, 28 Jul, 10 Sep, 17–19 Sep, 9 Oct) → one slide per phase → permutation status → open questions/caveats → 6 recommended next steps. No new numbers: every figure is taken from this file or the cited repo documents, and each slide footer names its source. The "next steps" slide is Claude's recommendation derived from §3/§5 open items, not a project decision. PNG first at user request; PPTX conversion pending user go-ahead.
 
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
 - **2026-09-19** — Built `AWS/research_OEM/ammonia_gas_engine_readiness_timeline_merged.pptx`:

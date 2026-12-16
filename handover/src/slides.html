@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MYSGH2 Handover</title>
+<style>
+  :root{
+    --purple:#60269E; --purple-d:#441D62; --cyan:#00C8E8; --ink:#0F1729; --muted:#65758B;
+    --line:#E1E7EF; --tint:#F1EAF6; --bg:#F8FAFC; --card:#FFFFFF; --ok:#21C45D; --warn:#F59E0A; --bad:#DC2828;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#ddd}
+  .slide{width:1600px;height:900px;position:relative;overflow:hidden;background:#fff;margin:0 0 20px 0;
+         padding:56px 72px 0 72px;display:flex;flex-direction:column}
+  .eyebrow{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+  .eyebrow .d{color:var(--muted);font-weight:600;margin-left:10px}
+  h1{font-size:40px;line-height:1.15;font-weight:800;color:var(--ink);margin-top:10px;letter-spacing:-.01em}
+  h1 .p{color:var(--purple)}
+  .sub{font-size:19px;color:var(--muted);margin-top:10px;line-height:1.45;max-width:1350px}
+  .foot{position:absolute;left:72px;right:72px;bottom:0;height:46px;border-top:1px solid var(--line);
+        display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .foot b{color:var(--purple);font-weight:700}
+  .body{flex:1;display:flex;gap:32px;margin-top:28px;padding-bottom:66px;min-height:0}
+  .col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .card.tint{background:var(--tint);border-color:#E3D6EF}
+  .card h3{font-size:15.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:12px}
+  .card h4{font-size:23px;font-weight:700;margin-bottom:6px}
+  ul.b{list-style:none}
+  ul.b li{position:relative;padding-left:22px;font-size:19.5px;line-height:1.45;margin-bottom:12px}
+  ul.b li:before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+  ul.b.p li:before{background:var(--purple)}
+  ul.b.sm li{font-size:18px;margin-bottom:11px}
+  .mono{font-family:"DejaVu Sans Mono",monospace;font-size:.86em;color:var(--purple-d);background:#F4F0F9;padding:1px 6px;border-radius:5px}
+  .note{font-size:15.5px;color:var(--muted);line-height:1.45}
+  .flag{display:flex;gap:12px;align-items:flex-start;background:#FFF8EB;border:1px solid #F7D9A3;border-radius:12px;padding:16px 20px;font-size:16.5px;line-height:1.45}
+  .flag .i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--warn);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:20px}
+  .tag.s{background:#E3F8EA;color:#157A3A}.tag.a{background:#FFF1D6;color:#9A5B00}.tag.d{background:#E0F7FB;color:#006E80}.tag.u{background:#FDE4E4;color:#A81E1E}
+  .big{font-size:64px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  table.t{width:100%;border-collapse:collapse;font-size:17.5px}
+  table.t th{text-align:left;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line)}
+  table.t td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+  table.t td:first-child{font-weight:700}
+  /* phase tracker */
+  .trk{position:absolute;top:30px;right:72px;display:flex;gap:6px;align-items:center}
+  .trk span{width:30px;height:6px;border-radius:3px;background:var(--line)}
+  .trk span.on{background:var(--purple);width:48px}
+  .trk span.done{background:#C9B3E2}
+  .trk em{font-style:normal;font-size:12.5px;color:var(--muted);margin-left:10px;font-weight:600}
+  .roomy ul.b li, .roomy ul.b.sm li{font-size:21px;margin-bottom:16px}
+  .roomy ul.b li:before{top:12px}
+  .roomy table.t{font-size:19.5px} .roomy table.t td{padding:16px 10px}
+  .roomy .note{font-size:17.5px} .roomy .card h4{font-size:25px;margin-bottom:10px}
+  .roomy .flag{font-size:18px;padding:18px 22px}
+  .roomy .card{padding:26px 28px} .roomy .card h3{font-size:16.5px;margin-bottom:16px}
+  .roomy .note[style*="17.5px"]{font-size:19px !important}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 TITLE ============ -->
+<section class="slide" id="s01" style="padding:0;background:var(--purple);color:#fff">
+  <svg style="position:absolute;right:-120px;top:-120px;opacity:.16" width="760" height="760" viewBox="0 0 760 760">
+    <circle cx="380" cy="380" r="370" fill="none" stroke="#00C8E8" stroke-width="2"/>
+    <circle cx="380" cy="380" r="290" fill="none" stroke="#00C8E8" stroke-width="2"/>
+    <circle cx="380" cy="380" r="210" fill="none" stroke="#00C8E8" stroke-width="2"/>
+  </svg>
+  <div style="padding:96px 96px 0 96px;position:relative">
+    <div class="eyebrow" style="color:var(--cyan)">MYSGH2 · Project handover</div>
+    <div style="font-size:76px;font-weight:800;line-height:1.05;margin-top:22px;letter-spacing:-.02em;max-width:1200px">
+      Malaysia → Singapore green hydrogen via green ammonia
+    </div>
+    <div style="font-size:26px;margin-top:28px;opacity:.9;max-width:1100px;line-height:1.4">
+      What has been done, by timeline — 30 Jun to 9 Oct 2026 — and what is still open
+    </div>
+  </div>
+  <div style="position:absolute;left:96px;bottom:150px;display:flex;gap:0;align-items:center">
+    <div style="display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600">
+      <span style="padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12)">Ammonia jetty</span><span style="color:var(--cyan)">→</span>
+      <span style="padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12)">NH₃ storage</span><span style="color:var(--cyan)">→</span>
+      <span style="padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.12)">Ammonia cracker</span><span style="color:var(--cyan)">→</span>
+      <span style="padding:10px 18px;border-radius:30px;background:var(--cyan);color:var(--ink)">H₂ pipeline to Singapore</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:96px;right:96px;bottom:56px;display:flex;justify-content:space-between;font-size:16px;opacity:.85;border-top:1px solid rgba(255,255,255,.25);padding-top:18px">
+    <span>MMHE site, Pasir Gudang, Johor · Handover pack · 16 Dec 2026</span>
+    <span>Draft for review · compiled from repo history and memory.md</span>
+  </div>
+</section>
+
+<!-- ============ 02 PROJECT IN ONE SLIDE ============ -->
+<section class="slide" id="s02" style="--fs:1">
+  <div class="eyebrow">Context</div>
+  <h1>The project in one slide</h1>
+  <div class="sub">Import green ammonia by sea to MMHE, crack it on site back to hydrogen, and pipe the hydrogen across the border to Singapore. The pipeline is assessed as a set of competing permutations, not one fixed design.</div>
+  <div style="margin-top:34px;display:flex;align-items:stretch;gap:0;height:250px">
+    <div class="card" style="width:210px;border-style:dashed;text-align:center;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.06em">IMPORT</div>
+      <div style="font-size:21px;font-weight:700;margin-top:6px">Green NH₃<br>by ship</div>
+    </div>
+    <div style="width:40px;display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:28px">→</div>
+    <div style="flex:1;border:2px solid var(--purple);border-radius:16px;padding:16px 18px 18px;background:var(--tint)">
+      <div style="font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--purple)">MMHE SITE · PASIR GUDANG, JOHOR · 1.4636° N, 103.8719° E</div>
+      <div style="display:flex;gap:14px;margin-top:12px">
+        <div class="card" style="flex:1;padding:20px"><div style="color:var(--purple);font-weight:800;font-size:15px">1</div><h4>Ammonia jetty</h4><div class="note" style="font-size:17.5px">Unload ammonia carriers. Drivers: vessel size, unloading rate, draft</div></div>
+        <div class="card" style="flex:1;padding:20px"><div style="color:var(--purple);font-weight:800;font-size:15px">2</div><h4>NH₃ storage</h4><div class="note" style="font-size:17.5px">Refrigerated liquid, about −33 °C, atmospheric. Buffer between ship calls</div></div>
+        <div class="card" style="flex:1;padding:20px"><div style="color:var(--purple);font-weight:800;font-size:15px">3</div><h4>Ammonia cracker</h4><div class="note" style="font-size:17.5px">NH₃ → 1.5 H₂ + 0.5 N₂ at ~700–900 °C, plus H₂ purification</div></div>
+      </div>
+    </div>
+    <div style="width:40px;display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:28px">→</div>
+    <div class="card" style="width:250px;background:var(--cyan);border-color:var(--cyan);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-weight:800;font-size:15px">4</div>
+      <h4>H₂ pipeline to Singapore</h4>
+      <div style="font-size:15.5px;line-height:1.4">Route, diameter, pressure and material compared as permutations (ASME B31.12)</div>
+    </div>
+  </div>
+  <div class="body" style="margin-top:30px">
+    <div class="card" style="flex:1"><h3>Policy umbrella</h3><ul class="b"><li>Johor–Singapore Special Economic Zone (JS-SEZ) agreement signed <b>7 Jan 2025</b>, includes renewable-energy cooperation</li><li>Singapore National Hydrogen Strategy (Oct 2022): H₂ up to ~50 % of power by 2050</li></ul></div>
+    <div class="card" style="flex:1"><h3>Working method</h3><ul class="b"><li><b>Permutation basis</b>: each candidate configuration is one row in a comparable matrix</li><li><b>Memory</b>: <span class="mono">memory.md</span> is the single source of truth across sessions</li></ul></div>
+    <div class="card" style="flex:1"><h3>No-fabrication rule</h3><ul class="b"><li>Every number is sourced, labelled as an assumption, or shown as a calculation</li><li>Gaps are left blank and flagged rather than estimated</li></ul></div>
+  </div>
+  <div class="foot"><span>Source: CLAUDE.md §1–§7; memory.md §1</span><span><b>MYSGH2</b> · Handover · 2</span></div>
+</section>
+
+<!-- ============ 03 TIMELINE AT A GLANCE ============ -->
+<section class="slide" id="s03">
+  <div class="eyebrow">Timeline</div>
+  <h1>Seven phases of work, 30 Jun → 9 Oct 2026</h1>
+  <div class="sub">The work moved from the hydrogen supply chain (cracker data, P1 vs P2) to the Singapore power block (engine vs turbine on ammonia), then to OEM readiness.</div>
+  <div style="position:relative;margin-top:40px;height:600px">
+    <!-- axis -->
+    <div style="position:absolute;left:0;right:0;top:262px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--cyan))"></div>
+    <!-- markers: x positions -->
+    <div id="tl"></div>
+  </div>
+  <div class="foot"><span>Source: git commit history (main) and memory.md §8 changelog</span><span><b>MYSGH2</b> · Handover · 3</span></div>
+</section>
+
+<!-- ============ 04 PHASE 1 ============ -->
+<section class="slide" id="s04">
+  <div class="trk"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><em>Phase 1 of 7</em></div>
+  <div class="eyebrow">Phase 1 <span class="d">30 Jun 2026</span></div>
+  <h1>Built the repo baseline and a cracker data room</h1>
+  <div class="sub">Set up the project rules and memory, then converted licensor and tolling documents to Markdown so they can be searched and compared.</div>
+  <div class="body">
+    <div class="col" style="flex:0 0 520px">
+      <div class="card"><h3>What was added</h3>
+        <ul class="b sm">
+          <li><span class="mono">CLAUDE.md</span> + <span class="mono">memory.md</span>: scope, cited technical baseline, memory protocol</li>
+          <li><span class="mono">Licensor/</span>: KBR, Duiker, Casale packages (Dec 2025) and Nippon Sanso / LBC indicative offer</li>
+          <li><span class="mono">tolling/</span>: VTTI (Project Amplifhy) and Linde–Vopak–Gentari LOI (Antwerp, 20 Aug 2025) as European benchmarks</li>
+          <li><span class="mono">tcoedatabase/</span>: internal cracker technology database (md + docx) refreshed with the Dec 2025 licensor data</li>
+        </ul>
+      </div>
+      <div class="card tint"><h3>Commercial benchmark (indicative, NL)</h3>
+        <div style="display:flex;gap:22px">
+          <div style="flex:1"><div style="font-size:30px;font-weight:800;color:var(--purple)">40 €/t</div><div class="note">NH₃ terminal throughput fee (±40 %), 100 % take-or-pay, 15 yr</div></div>
+          <div style="flex:1"><div style="font-size:30px;font-weight:800;color:var(--purple)">€50 M/yr</div><div class="note">Cracking service fee for a 100 ktpa full capacity reservation</div></div>
+        </div>
+        <div class="note" style="margin-top:8px">Nippon Sanso / LBC indicative offer, not binding</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1"><h3>Licensor snapshot (Dec 2025 packages)</h3>
+        <table class="t">
+          <tr><th style="width:120px">Licensor</th><th>Technology</th><th>Reference and maturity</th></tr>
+          <tr><td>KBR</td><td>H2ACT® (TIP Rev 0, 23 Dec 2025)</td><td>Hanwha 219 &amp; 173 MTPD, ISU 10 MTPD references; TRL 9 by 2028</td></tr>
+          <tr><td>Casale</td><td>MACH™ (A23070S, 5 Dec 2025)</td><td>Scale 1,300+ MTPD; TRL 7–8; H₂-rich burner since 2019</td></tr>
+          <tr><td>Duiker</td><td>AHC (proposal 122380, 5 Dec 2025)</td><td>SCO + reactor + PSA, 50 barg; tube life 200,000 h; TRL 8; Ammonex pilot</td></tr>
+        </table>
+        <h3 style="margin-top:22px">Cracker database refresh</h3>
+        <ul class="b sm">
+          <li>KBR, Casale and Duiker profiles updated; file structure kept as-is</li>
+          <li>Licensor specification table corrected, e.g. Casale carbon intensity 0.136 → 0 (self-sustaining scheme)</li>
+          <li>Gaps flagged, not filled: e.g. KBR "Daesan" and Casale "Elcogen" projects absent from the packages</li>
+        </ul>
+        <div class="flag" style="margin-top:14px"><div class="i">!</div><div>Documents were machine-converted (markitdown). Check every figure against the original PDF before use. Open gaps are marked <b style="color:var(--bad)">in red</b> in the database.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: memory.md §8 (30 Jun 2026 entries); Licensor/technip-offer-lbc-tolling.md; tcoedatabase/WIP_Ammonia_Cracker_Database.md</span><span><b>MYSGH2</b> · Handover · 4</span></div>
+</section>
+
+<!-- ============ 05 P1 vs P2 ============ -->
+<section class="slide roomy" id="s05">
+  <div class="trk"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><em>Phase 1 of 7</em></div>
+  <div class="eyebrow">Phase 1 <span class="d">30 Jun 2026</span></div>
+  <h1>First permutation result: cracking at MMHE (P1) beats shipping NH₃ to Singapore (P2)</h1>
+  <div class="body">
+    <div class="col" style="flex:0 0 620px">
+      <div class="card" style="flex:1"><h3>Well-to-wire energy retained (LHV, Rev 1)</h3>
+        <div id="p1p2"></div>
+        <div class="note" style="margin-top:6px">Same 650 ktpa NH₃ from India in both cases. Shipping and storage are common to both.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h3>The two permutations</h3>
+        <table class="t">
+          <tr><td style="width:60px;color:var(--purple)">P1</td><td>Crack at MMHE → 16″ H₂ pipeline at 15–20 barg → H₂-fired CCGT in Singapore</td></tr>
+          <tr><td style="color:#0093AD">P2</td><td>Ship NH₃ straight to Singapore → 100 % NH₃-fired CCGT, no cracking</td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>Why P1 wins</h3>
+        <ul class="b sm">
+          <li>H₂ can run in a ~64 %-class H-machine (GE 9HA.02); 100 % NH₃ only in a ~51 %-class 40 MW machine (MHI H-25)</li>
+          <li>That ~13-point gap outweighs the ~11 % cracking loss (cracker 89–91 %)</li>
+          <li>P2 only wins if a large 100 % NH₃ turbine at ~55 %+ exists</li>
+        </ul>
+      </div>
+      <div class="flag"><div class="i">!</div><div><b>Re-check:</b> the H-25 34.8 % figure behind P2 may be the natural-gas spec, not ammonia (flagged 28 Jul). Needs an MHI query.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: permutations/P1_vs_P2_well-to-wire_energy.md; P1_vs_P2_comparison_deck.pptx; memory.md §3–§4</span><span><b>MYSGH2</b> · Handover · 5</span></div>
+</section>
+
+<!-- ============ 06 PHASE 2 ============ -->
+<section class="slide roomy" id="s06">
+  <div class="trk"><span class="done"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><em>Phase 2 of 7</em></div>
+  <div class="eyebrow">Phase 2 <span class="d">1–2 Jul 2026</span></div>
+  <h1>Set a deck style and costed a 100 % H₂ CCGT for the Singapore side</h1>
+  <div class="body">
+    <div class="col" style="flex:0 0 400px">
+      <div class="card" style="flex:1"><h3>Presentation system</h3>
+        <ul class="b sm">
+          <li>Reference deck (CrackerTech / floating cracker) added as the style source</li>
+          <li>Design tokens read from the deck's XML into <span class="mono">Design_Style_Guide.md</span>: two themes, title purple <b>#7030A0</b> used 97 times, Verdana</li>
+          <li>Superseded for new work by the Gentari brand on 9 Oct (see Phase 7)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1"><h3>Installed cost, USD/kW</h3>
+        <div id="capex"></div>
+        <div class="flag" style="margin-top:14px"><div class="i">!</div><div>No 100 % H₂ CCGT is operating, so no OEM publishes a price. The result is a <b>derived range</b>, not a quote, built from US data. No Singapore/ASEAN EPC benchmark was found.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: market_research/H2_CCGT_capex_market_study.md (EIA, Wood Mackenzie, MHI, GE Vernova, Chalmers 2022); presentationstyle/Design_Style_Guide.md</span><span><b>MYSGH2</b> · Handover · 6</span></div>
+</section>
+
+<!-- ============ 07 PHASE 3 ============ -->
+<section class="slide roomy" id="s07">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="on"></span><span></span><span></span><span></span><span></span><em>Phase 3 of 7</em></div>
+  <div class="eyebrow">Phase 3 <span class="d">15–16 Jul 2026</span></div>
+  <h1>Opened the power-block question: ammonia engine or ammonia turbine?</h1>
+  <div class="sub">Use case: a 50 MW firm clean block for a data centre on 100 % NH₃, with the grid topping up until ammonia is affordable for 100 % clean supply.</div>
+  <div class="body">
+    <div class="col" style="flex:0 0 430px">
+      <div class="card"><h3>Tools built</h3>
+        <ul class="b sm">
+          <li><b>Power-generation expert agent</b> (<span class="mono">.claude/agents/powergen-engine-vs-turbine.md</span>) for engine vs turbine on NG, H₂ and NH₃</li>
+          <li><b>Scoring weightage matrix</b> template for ranking options against weighted criteria</li>
+        </ul>
+      </div>
+      <div class="card tint" style="flex:1"><h3>Headline</h3>
+        <div style="font-size:26px;font-weight:700;line-height:1.35">Neither an engine nor a turbine can be bought at 50 MW on 100 % NH₃ today.</div>
+        <div class="note" style="margin-top:10px;font-size:15px">Both were pre-commercial, so a grid bridge is needed whichever is chosen.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1"><h3>50 MW data-centre matrix: provisional read</h3>
+        <table class="t">
+          <tr><th style="width:190px">Criterion</th><th>Gas engine</th><th>CCGT</th></tr>
+          <tr><td>Part-load efficiency</td><td><b>&gt;46 %</b> (pulse)</td><td>&lt;36 % (aeroderivative GT)</td></tr>
+          <tr><td>Peak efficiency (NH₃)</td><td>~46–49 % simple cycle</td><td><b>~51 %</b> (H-25 1×1)</td></tr>
+          <tr><td>Water</td><td><b>&lt;5 L/h</b></td><td>~780 L/MWh</td></tr>
+          <tr><td>Start / modularity</td><td><b>~2 min, black start, N+1 units</b></td><td>Slower start, single coarse train</td></tr>
+          <tr><td>Footprint</td><td>Larger</td><td><b>Smaller per MW</b></td></tr>
+        </table>
+        <div style="margin-top:16px;font-size:17px;line-height:1.45"><b style="color:var(--purple)">Provisional read:</b> the <b>engine</b> suits a clean share that grows unit by unit. Still valid for that duty after Phase 4.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: AWS/research_OEM/50MW_datacenter_NH3_engine_vs_CCGT_matrix.md (Wärtsilä, MHI, MAN ES, EIA AEO2025); memory.md §6</span><span><b>MYSGH2</b> · Handover · 7</span></div>
+</section>
+
+<!-- ============ 08 PHASE 4a ============ -->
+<section class="slide roomy" id="s08">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><span></span><span></span><span></span><em>Phase 4 of 7</em></div>
+  <div class="eyebrow">Phase 4 <span class="d">28 Jul 2026</span></div>
+  <h1>Full comparison flips the stationary P2 recommendation to the gas turbine</h1>
+  <div class="sub">Rev 1 master matrix: 7 blocks, ~45 rows. Three sourced developments moved the turbine ahead for stationary duty.</div>
+  <div class="body">
+    <div class="col" style="flex:1.15">
+      <div class="card" style="display:flex;gap:18px;align-items:flex-start"><div class="big" style="font-size:44px;color:var(--purple);width:44px">1</div><div><h4>IHI + GE Vernova, Mar 2026</h4><div class="note" style="font-size:17.5px">100 % NH₃ burned in full-scale F-class combustion hardware. Retrofit kit for 6F.03 / 7F / 9F targeted for <b>2030</b>.</div></div></div>
+      <div class="card" style="display:flex;gap:18px;align-items:flex-start"><div class="big" style="font-size:44px;color:var(--purple);width:44px">2</div><div><h4>IHI IM270 (2 MW): ~3,000 h on liquid NH₃</h4><div class="note" style="font-size:17.5px">Including load-rejection tests. NOx <b>&lt;7 ppm</b> after DeNOx; <b>&gt;99 %</b> GHG cut including N₂O.</div></div></div>
+      <div class="card" style="display:flex;gap:18px;align-items:flex-start"><div class="big" style="font-size:44px;color:var(--purple);width:44px">3</div><div><h4>Singapore's own NH₃ power project is a turbine</h4><div class="note" style="font-size:17.5px">EMA/MPA, Keppel-led, Jurong Island: <b>55–65 MWe</b> by direct NH₃ combustion in a gas turbine plant, in FEED.</div></div></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1"><h3>Other points that matter</h3>
+        <ul class="b sm p">
+          <li>N₂O has ~273× the warming effect of CO₂. The turbine destroys it in the combustor; the engine needs three catalyst beds (SCR, slip, N₂O)</li>
+          <li>Tropical heat costs the turbine ~0.4 % power per °F above 59 °F; engines are far less affected</li>
+          <li>Cracked-NH₃ combined cycle reaches <b>54 %</b> vs 47.7 % on liquid NH₃, but only with GT heat integration</li>
+          <li>Fuel at 50 MWe, 90 % CF: engine <b>156–166 ktpa</b> NH₃ vs CCGT <b>150–153 ktpa</b></li>
+          <li>Ammonia engines remain marine-first; NH₃ CAPEX premium is unpublished for both</li>
+        </ul>
+        <div class="note" style="margin-top:6px">Phase 3's engine read still stands for load-following data-centre duty. The two conclusions depend on duty.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: AWS/research_OEM/NH3_gas_turbine_vs_gas_engine_comprehensive_comparison.md (Rev 1); memory.md §2, §6</span><span><b>MYSGH2</b> · Handover · 8</span></div>
+</section>
+
+<!-- ============ 09 PHASE 4b ============ -->
+<section class="slide roomy" id="s09">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><span></span><span></span><span></span><em>Phase 4 of 7</em></div>
+  <div class="eyebrow">Phase 4 <span class="d">28 Jul 2026</span></div>
+  <h1>Three supporting tools for the power-block decision</h1>
+  <div class="body">
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <h3>Well to Wake infographic</h3>
+      <div class="note" style="font-size:15px;margin-bottom:12px"><span class="mono">NH3_ammonia_energy_pathway_infographic.html</span></div>
+      <ul class="b sm">
+        <li>Follows 1 kg of landed NH₃ (18.6 MJ = 5.17 kWh, LHV) to the wire</li>
+        <li>Pathways: IHI IM270 turbine, Wärtsilä 25 Ammonia engine, MHI H-25 open/combined cycle</li>
+        <li>Plant-scale and land-size calculators; tabs for comparison and the full matrix</li>
+        <li>Every default tagged <span class="tag s">sourced</span> <span class="tag a">assumption</span> <span class="tag d">derived</span> <span class="tag u">not published</span></li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <h3>Land footprint per MW</h3>
+      <div style="display:flex;gap:16px;margin:6px 0 14px">
+        <div style="flex:1"><div style="font-size:30px;font-weight:800;color:var(--purple)">0.11–0.14</div><div class="note">acres/MW, gas turbine (CCGT, UAMPS filing)</div></div>
+        <div style="flex:1"><div style="font-size:30px;font-weight:800;color:#0093AD">0.33–0.56</div><div class="note">acres/MW, engine plant (derived, 3–4× GT)</div></div>
+      </div>
+      <ul class="b sm"><li>Natural-gas basis: a floor, not a design figure</li><li>Excludes ammonia's toxicity safety envelope, so real plots will be larger</li></ul>
+    </div>
+    <div class="card" style="flex:1.1;display:flex;flex-direction:column">
+      <h3>100 MW data-centre deck source</h3>
+      <ul class="b sm">
+        <li>Combined cycle adds <b>~+20 pts</b> to a GT (6F.03: 37.2 % → &gt;57 %) but only <b>~+5 pts</b> to an engine (48.9 % → &gt;54 %)</li>
+        <li>So the ranking reverses: engine wins simple cycle, turbine wins combined cycle</li>
+        <li>A 100 MW NH₃ block burns <b>282–332 ktpa</b>, 43–51 % of the 650 ktpa reference stream. Fuel supply may be the binding limit</li>
+        <li>Recommends a 6F.03-class GT for future-fuel optionality, not efficiency</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Source: AWS/research_OEM/ (infographic, NH3_powerplant_land_footprint_study.md, DECK_combined_cycle_GT_vs_GE_100MW_datacenter.md); memory.md §8</span><span><b>MYSGH2</b> · Handover · 9</span></div>
+</section>
+
+<!-- ============ 10 PHASE 5 ============ -->
+<section class="slide roomy" id="s10">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><span></span><span></span><em>Phase 5 of 7</em></div>
+  <div class="eyebrow">Phase 5 <span class="d">10 Sep 2026</span></div>
+  <h1>Surveyed who makes ammonia- and hydrogen-fired power equipment</h1>
+  <div class="sub">Two surveys, 22 OEM rows each: gas turbines and 2- and 4-stroke engines, with a news link behind every claim (PDF + Markdown).</div>
+  <div class="body">
+    <div class="col" style="flex:1">
+      <div class="card tint" style="flex:1"><h3>Malaysia is on the ammonia-turbine map</h3>
+        <div style="font-size:22px;font-weight:700;line-height:1.35">IHI – PETRONAS – Gentari: 2 MW IM270 100 % NH₃ gas-turbine demo</div>
+        <ul class="b sm" style="margin-top:12px"><li>JCDA signed 10 Apr 2026</li><li>Site: PCG ammonia plant, Kertih Integrated Petrochemical Complex, Terengganu</li><li>Demonstration start FY2027</li></ul>
+        <div class="note" style="margin-top:6px">Open question: is this a usable permitting precedent for MYSGH2?</div>
+      </div>
+      <div class="flag"><div class="i">!</div><div>Several OEM sites were blocked by the session proxy. Figures come from search extracts of the canonical pages; re-open at source before investment-grade use.</div></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h4>IHI 18V28ADF: first stationary NH₃ genset with a sales date</h4><div class="note" style="font-size:17.5px">6,000 kW class, land-based. Target &gt;90 % NH₃ fuel ratio and &gt;90 % GHG cut. Demo done JFY2026, commercial sales from <b>JFY2027</b>. Aimed at data centres and industrial parks.</div></div>
+      <div class="card"><h4>Wärtsilä 31H2 on 100 % H₂, Spanish grid, Jun 2026</h4><div class="note" style="font-size:17.5px">4.6–10.4 MW per unit. Most advanced utility-scale 100 % H₂ engine found; no ammonia engine at this scale yet.</div></div>
+      <div class="card" style="flex:1"><h3>Gaps the surveys left open</h3><ul class="b sm"><li>MHI H-25 NH₃/H₂ commercial status unconfirmed</li><li>IHI IM270 and 18V28ADF efficiency, emissions and cost not published</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: AWS/power_generation/oem_surveys/Ammonia-Fired_PowerGen_OEM_Survey.md, Hydrogen-Fired_PowerGen_OEM_Survey.md; memory.md §5–§6</span><span><b>MYSGH2</b> · Handover · 10</span></div>
+</section>
+
+<!-- ============ 11 PHASE 6 ============ -->
+<section class="slide" id="s11">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><span></span><em>Phase 6 of 7</em></div>
+  <div class="eyebrow">Phase 6 <span class="d">17–19 Sep 2026</span></div>
+  <h1>Mapped OEM readiness and checked it against OEMs' own commercial decks</h1>
+  <div class="body" style="margin-top:22px">
+    <div class="col" style="flex:0 0 760px">
+      <div class="card" style="padding:12px;flex:1;display:flex;flex-direction:column">
+        <img src="ammonia_gas_engine_readiness_timeline_merged.png" style="width:100%;border-radius:8px">
+        <div class="note" style="margin-top:8px;padding:0 6px">Ammonia engine readiness + Gentari pathway (PNG and editable PPTX in <span class="mono">AWS/research_OEM/</span>). Grey = public survey, colour = OEM commercial deck.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h3>Resolved with OEM decks</h3>
+        <ul class="b sm">
+          <li><b>IHI 28AGS-AM</b> is real: 100 % NH₃ land engine, commercial from 2028. Earlier "not a product" finding retracted</li>
+          <li><b>Wärtsilä 25 Ammonia</b> first deliveries are 2026, not 2028 (Eidesvik end 2026; Skarv genset Q4 2026; Navigator Amon 2027)</li>
+          <li><b>HD Hyundai HiMSEN</b>: marine engines only. H22CDF-LA type test Oct 2024; H32CDF-LA Oct 2025. No stationary genset shown</li>
+        </ul>
+      </div>
+      <div class="flag"><div class="i">!</div><div>The Gentari pathway to ~2032 is <b>illustrative</b>. RFP to pre-FEED are user inputs; FEED, FID, EPC and commissioning durations are assumed. Don't quote 2032 externally.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: AWS/comm_OEM/*.md (IHI deck 27 Aug 2026; Wärtsilä–MISC deck 1 Sep 2026; HiMSEN); memory.md §3, §5–§6</span><span><b>MYSGH2</b> · Handover · 11</span></div>
+</section>
+
+<!-- ============ 12 PHASE 7 + REPO MAP ============ -->
+<section class="slide roomy" id="s12">
+  <div class="trk"><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span><em>Phase 7 of 7</em></div>
+  <div class="eyebrow">Phase 7 <span class="d">9 Oct 2026</span></div>
+  <h1>Gentari registered as the brand, and where everything lives</h1>
+  <div class="body">
+    <div class="col" style="flex:0 0 480px">
+      <div class="card" style="flex:1"><h3>Brand (Brand.md)</h3>
+        <div style="display:flex;gap:12px;margin-bottom:14px">
+          <div style="flex:1;background:var(--purple);color:#fff;border-radius:10px;padding:14px"><b>Purple</b><br><span style="font-size:14px">#60269E</span></div>
+          <div style="flex:1;background:var(--cyan);color:var(--ink);border-radius:10px;padding:14px"><b>Cyan</b><br><span style="font-size:14px">#00C8E8</span></div>
+        </div>
+        <ul class="b sm"><li>Interim font Inter; icon-only logo on dark or purple backgrounds</li><li>Source is a working draft, not an official guideline</li><li>Conflicts kept visible: legacy #7030A0 / #00C5E5 / Verdana</li><li>Still needed: official typeface, logo files, PowerPoint master</li></ul>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card" style="flex:1"><h3>Repository map</h3>
+        <table class="t" style="font-size:15px">
+          <tr><td style="width:300px"><span class="mono">CLAUDE.md</span> · <span class="mono">memory.md</span></td><td>Rules and project memory. Read <span class="mono">memory.md</span> first</td></tr>
+          <tr><td><span class="mono">Licensor/</span> · <span class="mono">tolling/</span></td><td>Cracker licensor packages and tolling benchmarks</td></tr>
+          <tr><td><span class="mono">tcoedatabase/</span></td><td>Ammonia cracker technology database (md + docx)</td></tr>
+          <tr><td><span class="mono">permutations/</span></td><td>P1 vs P2 well-to-wire study and deck</td></tr>
+          <tr><td><span class="mono">market_research/</span></td><td>H₂ CCGT capex study</td></tr>
+          <tr><td><span class="mono">AWS/research_OEM/</span></td><td>Engine vs turbine studies, infographic, timelines</td></tr>
+          <tr><td><span class="mono">AWS/power_generation/</span> · <span class="mono">AWS/comm_OEM/</span></td><td>OEM surveys; OEM commercial decks (confidential)</td></tr>
+          <tr><td><span class="mono">presentationstyle/</span> · <span class="mono">scoring_matrix/</span></td><td>Brand and style guides; scoring template</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: presentationstyle/Brand.md; repository tree on main</span><span><b>MYSGH2</b> · Handover · 12</span></div>
+</section>
+
+<!-- ============ 13 PERMUTATION STATUS ============ -->
+<section class="slide roomy" id="s13">
+  <div class="eyebrow">Status</div>
+  <h1>Where the permutation set stands</h1>
+  <div class="sub">Two permutations are defined and compared on energy. Route, crossing, material and cost columns are still empty because the inputs have not been fixed.</div>
+  <div class="body">
+    <div class="card" style="flex:1">
+      <table class="t" style="font-size:18px">
+        <tr><th style="width:60px">ID</th><th>Route / landfall</th><th>Medium</th><th>Diameter</th><th>Pressure</th><th>Material</th><th>Throughput</th><th>Result so far</th></tr>
+        <tr><td>P0</td><td style="color:var(--muted)">TBD</td><td>H₂</td><td style="color:var(--muted)">TBD</td><td style="color:var(--muted)">TBD</td><td style="color:var(--muted)">TBD</td><td style="color:var(--muted)">TBD</td><td style="color:var(--muted)">Template</td></tr>
+        <tr><td style="color:var(--purple)">P1</td><td>MMHE (Johor) → Singapore, pipeline</td><td><b>H₂</b></td><td>16″</td><td>15–20 barg</td><td style="color:var(--muted)">TBD (ASME B31.12)</td><td>650 ktpa NH₃ in → ~89–100 ktpa H₂</td><td><b>54.4 %</b> well-to-wire · preferred</td></tr>
+        <tr><td style="color:#0093AD">P2</td><td>India → Singapore, no Johor</td><td><b>NH₃</b></td><td>n/a</td><td>n/a</td><td>n/a</td><td>650 ktpa NH₃ → NH₃ CCGT</td><td>50.7 % well-to-wire</td></tr>
+      </table>
+      <div style="display:flex;gap:18px;margin-top:26px">
+        <div class="card tint" style="flex:1"><h3>Not yet in the matrix</h3><ul class="b sm"><li>Singapore landfall and crossing method (subsea vs causeway-adjacent)</li><li>Phasing and number of parallel lines</li><li>CAPEX, OPEX, LCOH contribution and risk columns</li></ul></div>
+        <div class="card tint" style="flex:1"><h3>Variants worth adding</h3><ul class="b sm"><li>Ship NH₃ further and crack nearer demand</li><li>Cracked-NH₃ combined cycle in Singapore (54 % with heat integration)</li><li>Power-block choice per duty: turbine for base load, engine for load-following</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: memory.md §4; CLAUDE.md §4. P1 H₂ output ~100 ktpa with NG-fired cracker, ~89 ktpa with clean firing</span><span><b>MYSGH2</b> · Handover · 13</span></div>
+</section>
+
+<!-- ============ 14 OPEN ITEMS ============ -->
+<section class="slide roomy" id="s14">
+  <div class="eyebrow">Open items</div>
+  <h1>Open questions and data caveats to hand over</h1>
+  <div class="body">
+    <div class="card" style="flex:1"><h3>Project definition (memory.md §5)</h3>
+      <ul class="b sm p">
+        <li>Singapore landfall / offtake point and H₂ purity spec</li>
+        <li>NH₃ throughput target, Phase 1 and ultimate</li>
+        <li>Ammonia carrier size and unloading rate at the MMHE jetty</li>
+        <li>Storage autonomy (days) between ship calls</li>
+        <li>Cracker vendor and heat source, and its carbon intensity</li>
+        <li>Subsea vs land crossing of the Johor Strait: permits and right-of-way</li>
+        <li>Which permutations are in scope for the first study round</li>
+        <li>Whether the IHI–PETRONAS–Gentari Kertih demo is a usable precedent</li>
+      </ul>
+    </div>
+    <div class="card" style="flex:1"><h3 style="color:#9A5B00">Data caveats</h3>
+      <ul class="b sm" style="--c:1">
+        <li><b>MHI H-25 34.8 %</b> may not be ammonia-specific, yet it drives P1 vs P2</li>
+        <li><b>NH₃ CAPEX premium</b> is unpublished for engines and turbines; not estimated</li>
+        <li><b>Licensor and OEM Markdown</b> is machine-converted; check against the PDFs</li>
+        <li><b>Web sources</b> were often proxy-blocked; taken from search extracts</li>
+        <li><b>IHI naming</b>: 28AGS-AM "from 2028" vs AGX "2028–2029" in the same deck</li>
+        <li><b>Singapore MoUs</b> (2022, MHI-linked) vs the 2025 Keppel FEED: link unconfirmed</li>
+        <li><b>Gentari schedule</b> beyond pre-FEED is assumed, not a project plan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Source: memory.md §3, §5, §8</span><span><b>MYSGH2</b> · Handover · 14</span></div>
+</section>
+
+<!-- ============ 15 NEXT STEPS ============ -->
+<section class="slide roomy" id="s15">
+  <div class="eyebrow">Recommended next steps</div>
+  <h1>Six actions that would unblock the next round</h1>
+  <div class="sub">Each follows from an open item on the previous slide. Order reflects how much downstream work depends on it.</div>
+  <div class="body" style="flex-wrap:wrap;gap:22px;align-content:stretch">
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">01</div><div><h4>Fix the design inputs</h4><div class="note" style="font-size:17.5px">Agree Phase 1 NH₃ throughput and the Singapore landfall, then fill route, crossing, diameter and material in the permutation matrix.</div></div></div>
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">02</div><div><h4>Ask MHI for H-25 data on 100 % NH₃</h4><div class="note" style="font-size:17.5px">Confirm simple- and combined-cycle efficiency on ammonia, then re-run P1 vs P2.</div></div></div>
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">03</div><div><h4>Verify the cracker data room</h4><div class="note" style="font-size:17.5px">Check the converted licensor files against the PDFs and close the red-flagged gaps in the database.</div></div></div>
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">04</div><div><h4>Close OEM queries</h4><div class="note" style="font-size:17.5px">IHI 28AGS-AM vs AGX date; HiMSEN stationary plans; NH₃ CAPEX premium from IHI, Wärtsilä and MHI.</div></div></div>
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">05</div><div><h4>Replace assumed schedule durations</h4><div class="note" style="font-size:17.5px">Swap the assumed FEED, FID, EPC and commissioning durations for Gentari's project schedule.</div></div></div>
+    <div class="card" style="flex:0 0 calc(50% - 11px);display:flex;gap:22px;align-items:center"><div class="big" style="font-size:52px;color:var(--purple)">06</div><div><h4>Get official brand assets</h4><div class="note" style="font-size:17.5px">Official typeface, logo files and PowerPoint master from Gentari brand / comms.</div></div></div>
+  </div>
+  <div class="foot"><span>Source: derived from memory.md §3, §5 and §8 open items</span><span><b>MYSGH2</b> · Handover · 15</span></div>
+</section>
+
+<script>
+// ---------- Timeline (slide 3) ----------
+const phases = [
+  {d:"30 Jun", t:"Baseline & cracker data", b:["Repo rules + memory","Licensor & tolling docs","Cracker DB refresh","P1 vs P2 well-to-wire"], x:0},
+  {d:"1–2 Jul", t:"Style & H₂ CCGT cost", b:["Reference-deck style guide","100 % H₂ CCGT capex range"], x:1},
+  {d:"15–16 Jul", t:"Power-block question", b:["Power-gen expert agent","Scoring matrix template","50 MW NH₃ engine vs CCGT"], x:2},
+  {d:"28 Jul", t:"Turbine vs engine, in depth", b:["Rev 1 master comparison","Well to Wake infographic","Land footprint study","100 MW data-centre deck"], x:3},
+  {d:"10 Sep", t:"OEM surveys", b:["Ammonia-fired OEMs","Hydrogen-fired OEMs"], x:4},
+  {d:"17–19 Sep", t:"OEM readiness", b:["Readiness Gantt + PPTX","OEM commercial decks","Gentari pathway"], x:5},
+  {d:"9 Oct", t:"Brand", b:["Gentari registered","as main brand"], x:6},
+];
+const tl = document.getElementById('tl');
+const W = 1456;
+phases.forEach((p,i)=>{
+  const up = i%2===0;
+  const cx = 110 + p.x*(W-220)/6;
+  const el = document.createElement('div');
+  el.style.cssText = `position:absolute;left:${cx-105}px;width:210px;${up?'top:0':'top:300px'}`;
+  el.innerHTML = `
+    <div style="font-size:14px;font-weight:800;color:var(--purple);letter-spacing:.06em">PHASE ${i+1} · ${p.d.toUpperCase()}</div>
+    <div style="font-size:19px;font-weight:700;margin:6px 0 8px;line-height:1.25">${p.t}</div>
+    ${p.b.map(x=>`<div style="font-size:14.5px;color:var(--muted);line-height:1.4">${x}</div>`).join('')}`;
+  el.style.background='#fff';
+  el.style.border='1px solid var(--line)';
+  el.style.borderRadius='12px';
+  el.style.padding='14px 16px';
+  el.style.height='220px';el.style.width='220px';el.style.left=(cx-110)+'px';
+  tl.appendChild(el);
+  const dot = document.createElement('div');
+  dot.style.cssText = `position:absolute;left:${cx-11}px;top:254px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--purple)`;
+  tl.appendChild(dot);
+  const stem = document.createElement('div');
+  stem.style.cssText = `position:absolute;left:${cx-1}px;width:2px;background:#C9B3E2;${up?'top:220px;height:34px':'top:276px;height:24px'}`;
+  tl.appendChild(stem);
+});
+// month labels
+[["Jul",0.105],["Aug",0.40],["Sep",0.60],["Oct",0.90]].forEach(([m,x])=>{});
+
+// ---------- P1 vs P2 bars (slide 5) ----------
+(function(){
+  const rows = [
+    {g:"Base case (sourced turbines)", a:[["P1  H₂",54.4,"#60269E"],["P2  NH₃",50.7,"#00C8E8"]]},
+    {g:"Technology-parity case (hypothetical 55 %+ NH₃ turbine)", a:[["P1  H₂",55,"#60269E"],["P2  NH₃",63,"#00C8E8"]]},
+  ];
+  const max = 70, w = 330;
+  let h = '';
+  rows.forEach((r,ri)=>{
+    h += `<div style="font-size:15px;font-weight:700;color:var(--muted);margin:${ri?56:10}px 0 18px;font-size:17px">${r.g}</div>`;
+    r.a.forEach(([l,v,c])=>{
+      h += `<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;white-space:nowrap">
+        <div style="width:96px;font-weight:700;font-size:19px">${l}</div>
+        <div style="width:${w}px;height:70px;background:#F1F5F9;border-radius:8px;position:relative">
+          <div style="width:${v/max*w}px;height:70px;background:${c};border-radius:8px;opacity:${ri?0.45:1}"></div>
+        </div>
+        <div style="font-size:${ri?24:36}px;font-weight:800;color:${ri?'var(--muted)':'var(--ink)'}">${v}${ri?' %':' %'}</div>
+      </div>`;
+    });
+  });
+  document.getElementById('p1p2').innerHTML = h;
+})();
+
+// ---------- Capex ranges (slide 6) ----------
+(function(){
+  const rows = [
+    ["NG H-class CCGT, engineering basis (2023$)",900,1100,"#94A3B8","EIA / Sargent & Lundy"],
+    ["NG CCGT, 2025 market",2200,2800,"#94A3B8","Wood Mackenzie supply crunch"],
+    ["IPP Renewed, MHI M501JAC, 840 MW",1030,1030,"#65758B","H₂-blend ready"],
+    ["Long Ridge, GE 7HA.02, 485 MW",1235,1235,"#65758B","H₂-blend ready"],
+    ["100 % H₂ CCGT, normal market",1000,1400,"#60269E","Derived, this study"],
+    ["100 % H₂ CCGT, supply-constrained market",2400,3200,"#60269E","Derived, this study"],
+  ];
+  const x0=0,x1=3400,W=440;
+  const sx=v=>v/x1*W;
+  let h = `<div style="display:grid;grid-template-columns:360px ${W}px 1fr;row-gap:24px;align-items:center;font-size:18px;white-space:normal">`;
+  rows.forEach(([l,a,b,c,n])=>{
+    const derived = c==="#60269E";
+    h += `<div style="font-weight:${derived?700:500};line-height:1.3">${l}<div style="font-size:15px;color:var(--muted);font-weight:500">${n}</div></div>
+      <div style="position:relative;height:30px;background:linear-gradient(90deg,transparent calc(${sx(1000)}px - 1px),#E1E7EF calc(${sx(1000)}px - 1px),#E1E7EF ${sx(1000)}px,transparent ${sx(1000)}px,transparent calc(${sx(2000)}px - 1px),#E1E7EF calc(${sx(2000)}px - 1px),#E1E7EF ${sx(2000)}px,transparent ${sx(2000)}px,transparent calc(${sx(3000)}px - 1px),#E1E7EF calc(${sx(3000)}px - 1px),#E1E7EF ${sx(3000)}px,transparent ${sx(3000)}px)">
+        ${a===b
+          ? `<div style="position:absolute;left:${sx(a)-8}px;top:6px;width:16px;height:16px;border-radius:50%;background:${c}"></div>`
+          : `<div style="position:absolute;left:${sx(a)}px;top:4px;width:${sx(b)-sx(a)}px;height:20px;border-radius:10px;background:${c}"></div>`}
+      </div>
+      <div style="white-space:nowrap;font-weight:700;padding-left:14px;font-size:18px;color:${derived?'var(--purple)':'var(--ink)'}">${a===b?'≈$'+a.toLocaleString():'$'+a.toLocaleString()+'–'+b.toLocaleString()}</div>`;
+  });
+  h += `<div></div><div style="position:relative;height:18px;font-size:12.5px;color:var(--muted)">
+     ${[0,1000,2000,3000].map(v=>`<span style="position:absolute;left:${sx(v)-14}px">${v.toLocaleString()}</span>`).join('')}</div><div></div></div>`;
+  document.getElementById('capex').innerHTML = h;
+})();
+</script>
+</body>
+</html>
