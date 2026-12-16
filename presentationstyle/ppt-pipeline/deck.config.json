@@ -1,0 +1,16 @@
+{
+  "output": "MYSGH2_Example_Deck.pptx",
+  "title": "MYSGH2 example deck (pipeline template)",
+  "author": "Gentari",
+  "themeName": "Gentari MYSGH2",
+  "sections": [[1, "Introduction"], [2, "A. Example section"]],
+  "charts": {
+    "crack_energy": {
+      "type": "bar", "dir": "col",
+      "labels": ["Theoretical minimum", "Current crackers, low", "Current crackers, high"],
+      "series": [{ "name": "MWh per t NH3", "values": [0.88, 1.17, 1.76] }],
+      "colors": ["60269E", "8B5CC4", "00C8E8"],
+      "format": "0.00", "min": 0, "max": 2.2, "gap": 70
+    }
+  }
+}
