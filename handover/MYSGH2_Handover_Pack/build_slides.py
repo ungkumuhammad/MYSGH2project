@@ -48,6 +48,11 @@ def page(n, title, body, src, extra_css=""):
         if n == 1:
             src = ("Speaker notes on each slide list the sources: our data (repo files), internet sources, and our own calculations. "
                    "Full citations are in basis.md and every calculation is in calc.py. ") + src
+        src = re.sub(r"\s*<b>Tags on every slide:</b>.*$", "", src, flags=re.S)
+        lab = {"db": "our data", "web": "internet", "calc": "calculated", "team": "team input", "ph": "example values", "gap": "open"}
+        src = src.replace("[calc] (calc.py)", "(calculated, calc.py)").replace("[gap] cells:", "Cells marked Not stated or TBC:")
+        src = src.replace("<b>Basis</b> ", "Basis. ").replace("&gt;", ">").replace("&lt;", "<")
+        src = re.sub(r"\s*\[(db|web|calc|team|ph|gap)\](?=\s*(?:[.;,)]|$))", lambda m: f" ({lab[m.group(1)]})", src)
         NOTES[n] = (re.sub(r"<[^>]+>", "", src).replace("&amp;", "&").replace("[db]", "Our data:").replace("[web]", "Internet:")
                     .replace("[calc]", "Calculated:").replace("[team]", "Team input:").replace("[ph]", "Example values:")
                     .replace("[gap]", "(open)").replace("Sources Our data:", "Sources. Our data:"))
@@ -475,6 +480,7 @@ cv = [("MHI H-25 34.8 %", "May not be ammonia-specific, yet it drives P1 vs P2")
       ("IHI naming", "28AGS-AM \"from 2028\" vs AGX \"2028–2029\" in one deck"),
       ("Singapore MoUs", "2022 MHI-linked MoUs vs 2025 Keppel FEED: link unconfirmed"),
       ("Gentari schedule", "Beyond pre-FEED is assumed, not a project plan")]
+CLEAN_SUBS += [(f"{q} [gap]", q) for q in qs] + [("Template [gap]", "Template")]
 q_rows = "".join(f"<tr><td class='b' style='width:46px'>{i+1}</td><td>{q} [gap]</td></tr>" for i, q in enumerate(qs))
 c_rows = "".join(f"<tr><td class='b' style='width:250px'>{a}</td><td>{b}</td></tr>" for a, b in cv)
 S[12] = ("Open_items", "Eight project-definition questions and seven data caveats are still open", f"""
