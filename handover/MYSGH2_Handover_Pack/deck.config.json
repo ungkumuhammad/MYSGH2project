@@ -1,0 +1,23 @@
+{
+  "output": "MYSGH2_Handover_Pack.pptx",
+  "title": "MYSGH2 handover pack, Jun to Dec 2026",
+  "author": "Gentari",
+  "themeName": "Gentari MYSGH2",
+  "sections": [[1, "Overview"], [2, "A. Hydrogen supply chain"], [5, "B. Singapore power block"], [8, "C. OEM readiness"], [10, "D. Status and next steps"]],
+  "charts": {
+    "p1p2": {
+      "type": "bar", "dir": "col",
+      "labels": ["P1 H₂, base", "P2 NH₃, base", "P1 H₂, parity", "P2 NH₃, parity"],
+      "series": [{ "name": "Energy retained, % LHV", "values": [54.4, 50.7, 55, 63] }],
+      "colors": ["60269E", "00C8E8", "B9A3D6", "9BE6F3"],
+      "format": "0.0", "min": 0, "max": 72, "gap": 60
+    },
+    "cycle": {
+      "type": "bar", "dir": "col",
+      "labels": ["Turbine, simple", "Turbine, combined", "Engine, simple", "Engine, combined"],
+      "series": [{ "name": "Net efficiency, % LHV", "values": [37.2, 57, 48.9, 54] }],
+      "colors": ["B9A3D6", "60269E", "9BE6F3", "00C8E8"],
+      "format": "0.0", "min": 0, "max": 68, "gap": 60
+    }
+  }
+}
