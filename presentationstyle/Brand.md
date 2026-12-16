@@ -57,6 +57,9 @@ deck guide records Verdana (Gentari-Update-feb23 theme) — see conflicts below.
    from the logo. Differences are ~3 steps/channel; new work uses `#00C8E8`.
 3. **Font:** Verdana (deck theme) vs Inter (sheet stand-in). Open until the
    official typeface is confirmed.
+   The Taurus-derived deck pipeline (`ppt-pipeline/`, added 2026-12-16) and the
+   2026-09-19 OEM timeline deck use **Calibri** (rendered as Carlito in the
+   cloud container) — a third interim option, not a resolution.
 
 ## Gaps — obtain from Gentari brand / comms
 

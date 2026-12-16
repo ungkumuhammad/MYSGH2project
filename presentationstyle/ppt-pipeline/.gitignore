@@ -1,0 +1,7 @@
+# regenerable intermediates (rebuild with the commands in README.md)
+__pycache__/
+html/
+html_clean/
+img/
+layout.json
+notes.json

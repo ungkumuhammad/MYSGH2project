@@ -119,6 +119,11 @@ by — at minimum — the following independent variables:
   for anything touching the pipeline or sizing.
 - **Brand:** Gentari is the main brand — apply [`presentationstyle/Brand.md`](./presentationstyle/Brand.md)
   (Purple `#60269E`, Cyan `#00C8E8`) to all decks, charts and documents.
+- **Decks / PowerPoint:** develop them with the Taurus-derived pipeline and
+  working style in [`presentationstyle/ppt-pipeline/`](./presentationstyle/ppt-pipeline/README.md)
+  — plan slide by slide first → tagged PNG drafts (DB / WEB / CALC / TEAM / PH /
+  GAP chips) reviewed with the user → clean editable `.pptx` (no tags, sources
+  in speaker notes). Copy that folder for each new deck.
 - Keep units **explicit and SI-first** (t/yr, MW, bar, °C, km, mm). State
   whether energy figures are LHV or HHV.
 - When a number is uncertain, give a **range + basis**, never a fabricated
