@@ -622,6 +622,11 @@ utilization for IPPs, 2026-07-28**
 
 ## 8. Changelog
 
+- **2026-12-31** — Added `Repo-Handover/MYSGH2_Repo_Handover.pptx` (12 slides): how a
+  new engineer uses this repository (folder map, first files, timeline of done and
+  replaced work, ZIP to GitHub to Claude Code, typical requests, open items, side
+  branches). Taurus house style, sources in speaker notes. No project figures changed.
+
 - **2026-12-16** — Ported the Taurus deck-development pipeline into `presentationstyle/ppt-pipeline/` (user request; merged to `main`). Files: `build_slides.py` (slide content + helpers), `deck.config.json` (output name, sections, native chart data), `slides.css`, `icons.py`, `render_png.js`, `extract_layout.js`, `build_pptx.js`, `calc.py` / `basis.md` templates, `logos/gentari-logo.png`, README with the user's working style (plan slide by slide → tagged PNG drafts → clean PPTX with sources in speaker notes; no cover; lively, not text-heavy; full-sentence titles). Content is a 3-slide **example only** built from `CLAUDE.md` §1–2/§5 (no new analysis, no new numbers; the 1.33× / 2.0× ratios on example slide 2 are calculated from CLAUDE.md §5 in `calc.py`). Tested end to end: PNG render, clean build, `validate.py` passed, LibreOffice render inspected (native chart + tables + shapes). Deviations from Taurus: Taurus text/charts/sections removed; settings moved to `deck.config.json`; `chart_svg()` added so PNG and PPTX charts share one data source. `CLAUDE.md` §6 now points to it. **Open / surfaced:** (1) font — pipeline uses Calibri (as Taurus and the 2026-09-19 OEM timeline) vs Inter (Brand.md) vs Verdana (Design_Style_Guide): still unresolved, noted in `Brand.md`; (2) `logos/gentari-logo.png` is a raster copied from a Taurus deck, not an official asset (Brand.md gap list still applies); (3) `pptxgenjs` / `jszip` are not preinstalled: `npm install` in a scratch dir (see README).
 - **2026-10-09** — Registered Gentari as main brand: added `presentationstyle/Brand.md` and `presentationstyle/brand/Gentari_brand_reference.png`; linked from `CLAUDE.md` §6. New decks use `#60269E`/`#00C8E8`; legacy `#7030A0` retained only for matching `Reference_Deck.pptx`. Open: official font, logo files, clear-space rules (see Brand.md gaps).
 - **2026-09-19** — Built `AWS/research_OEM/ammonia_gas_engine_readiness_timeline_merged.pptx`:
